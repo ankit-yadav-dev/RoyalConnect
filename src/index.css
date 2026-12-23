@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import './hero.css';
+@import './overview.css';
+@import './site.css';
+@import './motion.css';
+
+@theme {
+  --color-midnight: #0b0b21;
+  --color-deep-purple: #32195b;
+  --color-royal-indigo: #4935aa;
+  --color-gold: #f5ce79;
+  --color-lavender: #d7ccff;
+}
+
+@layer base {
+  body {
+    @apply bg-midnight text-white antialiased;
+  }
+
+  html[lang='hi'] body {
+    font-family: 'Outfit Variable', 'Noto Sans Devanagari', sans-serif;
+  }
+
+  html[lang='hi'] :is(h1, h2, h3, .band em) {
+    line-height: 1.24;
+    letter-spacing: normal;
+  }
+
+  html[lang='hi'] :is(.topbar nav a, .gold-btn, .chips button, .community-filters button) {
+    white-space: nowrap;
+  }
+}

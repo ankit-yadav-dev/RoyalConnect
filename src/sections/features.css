@@ -1,0 +1,237 @@
+/* Features card interactions and SVG micro-animations. */
+.features {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.features .feature-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 28%;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+}
+
+.feature-spotlight,
+.feature-border-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.feature-spotlight {
+  background: radial-gradient(
+    22rem circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow) 18%, transparent),
+    transparent 62%
+  );
+  z-index: 0;
+}
+
+.feature-border-glow {
+  padding: 1px;
+  background: radial-gradient(
+    18rem circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow) 80%, #fff),
+    transparent 58%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.features .feature-card > svg,
+.features .feature-card > h3,
+.features .feature-card > p {
+  position: relative;
+  z-index: 1;
+}
+
+.features-connect {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    105deg,
+    #f5ce79 0%,
+    #f5ce79 38%,
+    #fff7dc 50%,
+    #f5ce79 62%,
+    #f5ce79 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.feature-art-svg .art-eq-bar,
+.feature-art-svg .art-mic-float,
+.feature-art-svg .art-orbit-dot,
+.feature-art-svg .art-gift-lid,
+.feature-art-svg .art-burst-item,
+.feature-art-svg .art-sword,
+.feature-art-svg .art-clash-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.feature-art-svg .art-orbit-dot {
+  offset-path: path('M 36,83 A 114,43 0 1,0 264,83 A 114,43 0 1,0 36,83 Z');
+  offset-rotate: 0deg;
+  opacity: .92;
+  filter: drop-shadow(0 0 6px #fff);
+}
+
+.feature-art-svg .art-orbit-dot-alt {
+  opacity: .7;
+  filter: drop-shadow(0 0 5px #ffe3a2);
+}
+
+.feature-art-svg .art-burst-item,
+.feature-art-svg .art-clash-spark {
+  opacity: 0;
+}
+
+.feature-art-svg .art-sword {
+  transform-box: view-box;
+  transform-origin: 150px 82px;
+}
+
+.features[data-active='false'] .feature-art-svg :is(
+  .art-eq-bar,
+  .art-mic-float,
+  .art-orbit-dot,
+  .art-twinkle,
+  .art-twinkle-dot
+) {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .features:not(.is-entered) .features-eyebrow,
+  .features:not(.is-entered) .features-heading,
+  .features:not(.is-entered) .feature-card,
+  .features:not(.is-entered) .features-modes > div {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .features.is-entered .features-eyebrow {
+    animation: feat-rise .55s cubic-bezier(.2, .75, .2, 1) backwards;
+  }
+
+  .features.is-entered .features-heading {
+    animation: feat-rise .6s cubic-bezier(.2, .75, .2, 1) 110ms backwards;
+  }
+
+  .features.is-entered .features-connect {
+    animation: feat-shimmer 1.15s ease-out 520ms forwards;
+  }
+
+  .features.is-entered .feature-card {
+    animation: feat-rise .62s cubic-bezier(.2, .75, .2, 1) calc(210ms + var(--card-delay, 0ms)) backwards;
+  }
+
+  .features.is-entered .features-modes > div {
+    animation: feat-rise .55s cubic-bezier(.2, .75, .2, 1) 520ms backwards;
+  }
+
+  .feature-art-svg .art-eq-bar { animation: feat-eq 1.5s ease-in-out infinite alternate; }
+  .feature-art-svg .art-mic-float { animation: feat-mic-float 5s ease-in-out infinite; }
+  .feature-art-svg .art-orbit-dot { animation: feat-orbit 11s linear infinite; }
+  .feature-art-svg .art-orbit-dot-alt { animation: feat-orbit 15s linear infinite reverse; animation-delay: -3s; }
+  .feature-art-svg .art-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: feat-twinkle 4s ease-in-out infinite alternate;
+  }
+  .feature-art-svg .art-twinkle-dot { animation: feat-twinkle 3.2s ease-in-out infinite alternate-reverse; }
+
+  .features .feature-card { transition: transform .22s ease-out, border-color .3s, box-shadow .3s; }
+  .feature-spotlight,
+  .feature-border-glow { transition: opacity .28s ease; }
+  .feature-art-svg .art-gift-lid { transition: transform .42s cubic-bezier(.22, 1.35, .36, 1); }
+  .feature-art-svg .art-sword { transition: transform .36s cubic-bezier(.22, 1.35, .36, 1); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .features .feature-card:hover {
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+      border-color: color-mix(in srgb, var(--glow) 60%, #fff2);
+      box-shadow: 0 20px 44px #06031c77, 0 0 28px color-mix(in srgb, var(--glow) 18%, transparent);
+    }
+
+    .features .feature-card:hover .feature-spotlight,
+    .features .feature-card:hover .feature-border-glow { opacity: 1; }
+    .features .feature-card:hover svg { transform: none; }
+    .features .feature-card.gift:hover .art-gift-lid { transform: translate(-2px, -16px) rotate(-14deg); }
+    .features .feature-card.gift:hover .art-burst-crown-1 { animation: feat-burst-up-1 .85s cubic-bezier(.16, .84, .32, 1) forwards; }
+    .features .feature-card.gift:hover .art-burst-crown-2 { animation: feat-burst-up-2 .9s cubic-bezier(.16, .84, .32, 1) 60ms forwards; }
+    .features .feature-card.gift:hover .art-burst-spark-1 { animation: feat-burst-up-3 .8s cubic-bezier(.16, .84, .32, 1) 40ms forwards; }
+    .features .feature-card.gift:hover .art-burst-spark-2 { animation: feat-burst-up-4 .75s cubic-bezier(.16, .84, .32, 1) 90ms forwards; }
+    .features .feature-card.gift:hover .art-burst-dot-1 { animation: feat-burst-up-2 .7s ease-out 20ms forwards; }
+    .features .feature-card.gift:hover .art-burst-dot-2 { animation: feat-burst-up-3 .72s ease-out 70ms forwards; }
+    .features .feature-card.battle:hover .art-sword-left { animation: feat-sword-left .55s cubic-bezier(.22, 1.2, .36, 1) forwards; }
+    .features .feature-card.battle:hover .art-sword-right { animation: feat-sword-right .55s cubic-bezier(.22, 1.2, .36, 1) forwards; }
+    .features .feature-card.battle:hover .art-clash-spark { animation: feat-clash-flash .55s ease-out 120ms forwards; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .features-connect { background: none; color: var(--color-gold); }
+}
+
+@keyframes feat-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes feat-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes feat-twinkle { from { opacity: .22; transform: scale(.85); } to { opacity: .8; transform: scale(1.12); } }
+@keyframes feat-eq { from { transform: scaleY(.38); } to { transform: scaleY(1.08); } }
+@keyframes feat-mic-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes feat-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes feat-burst-up-1 {
+  0% { opacity: 0; transform: translate(0, 6px) scale(.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(4px, -36px) rotate(10deg) scale(1.1); }
+}
+@keyframes feat-burst-up-2 {
+  0% { opacity: 0; transform: translate(0, 8px) scale(.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-22px, -30px) rotate(-18deg) scale(1.05); }
+}
+@keyframes feat-burst-up-3 {
+  0% { opacity: 0; transform: translate(0, 8px) scale(.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(22px, -28px) rotate(16deg) scale(1.1); }
+}
+@keyframes feat-burst-up-4 {
+  0% { opacity: 0; transform: translate(0, 8px) scale(.35); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-6px, -42px) scale(1.2); }
+}
+@keyframes feat-sword-left {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(-10deg) translate(-5px, -3px); }
+  65% { transform: rotate(6deg) translate(3px, 1px); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes feat-sword-right {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(10deg) translate(5px, -3px); }
+  65% { transform: rotate(-6deg) translate(-3px, 1px); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes feat-clash-flash {
+  0% { opacity: 0; transform: scale(.3) rotate(-15deg); }
+  35% { opacity: 1; transform: scale(1.2) rotate(10deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(25deg); }
+}

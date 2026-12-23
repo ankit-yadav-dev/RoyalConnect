@@ -1,0 +1,253 @@
+/* Live Rooms broadcast rings, sliding filter pill, 3D card hover, and live dot animation. */
+
+.live-rooms-section {
+  --hover-glow: #8048ff;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lr-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+/* Broadcast signal rings expanding behind heading */
+.lr-rings {
+  position: absolute;
+  left: max(6%, 5rem);
+  top: 5.5rem;
+  width: 1px;
+  height: 1px;
+}
+
+.lr-rings i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--hover-glow) 55%, #f5ce79);
+  translate: -50% -50%;
+  opacity: 0;
+}
+
+/* Sliding filter pill */
+.lr-chips {
+  position: relative;
+  isolation: isolate;
+}
+
+.lr-chips button {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.lr-chips button[aria-pressed='true'] {
+  background: transparent;
+  border-color: transparent;
+  color: white;
+}
+
+.lr-filter-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 2rem;
+  background: #602ec2;
+  border: 1px solid #b796ff;
+  box-shadow: 0 4px 18px #602ec266;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), width .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Live badge dot */
+.lr-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+}
+
+.lr-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5b8f;
+  box-shadow: 0 0 8px #ff5b8f;
+  flex-shrink: 0;
+}
+
+/* Cards: 3D tilt, colored border glow, bottom-right heart burst */
+.lr-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --room-color: #a25bff;
+  transform: perspective(850px) rotateX(0deg) rotateY(0deg);
+  transition: transform .25s ease-out, border-color .3s ease, box-shadow .3s ease;
+}
+
+.lr-card:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-color: var(--room-color);
+  box-shadow: 0 0 0 2px #0b0b21, 0 0 28px color-mix(in srgb, var(--room-color) 45%, transparent);
+}
+
+.lr-heart-burst {
+  position: absolute;
+  bottom: 24%;
+  right: 8%;
+  width: 1.5rem;
+  height: 1.5rem;
+  pointer-events: none;
+}
+
+.lr-heart-burst .card-heart {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.lr-mini-heart {
+  position: absolute;
+  right: 2px;
+  bottom: 6px;
+  color: #ffb2d8;
+  opacity: 0;
+}
+
+.lr-mini-heart.h2 {
+  right: 10px;
+  color: #ffd887;
+}
+
+/* Pause continuous animations when off-screen */
+.live-rooms-section[data-running='false'] .lr-rings i,
+.live-rooms-section[data-running='false'] .lr-live-dot {
+  animation-play-state: paused !important;
+}
+
+/* Mobile: disable tilt and reduce particles */
+@media (width < 48rem) {
+  .lr-rings i {
+    width: 12rem;
+    height: 12rem;
+  }
+}
+
+/* ---------- Motion-Safe Animations ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .live-rooms-section:not(.is-entered) .lr-heading,
+  .live-rooms-section:not(.is-entered) .lr-card {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .live-rooms-section.is-entered .lr-heading {
+    animation: lr-rise .55s cubic-bezier(.2, .75, .2, 1) backwards;
+  }
+
+  .live-rooms-section.is-entered .lr-card {
+    animation: lr-card-in .5s cubic-bezier(.2, .75, .2, 1) var(--room-delay, 0ms) backwards;
+  }
+
+  .lr-rings i {
+    animation: lr-signal 5.5s ease-out infinite;
+  }
+
+  .lr-rings i:nth-child(2) { animation-delay: 1.8s; }
+  .lr-rings i:nth-child(3) { animation-delay: 3.6s; }
+
+  .lr-live-dot {
+    animation: lr-live-pulse 1.8s ease-out infinite;
+  }
+
+  .lr-card .portrait {
+    transition: transform .55s cubic-bezier(.2, .75, .2, 1);
+  }
+
+  .lr-card .room-arrow {
+    transition: transform .3s cubic-bezier(.2, .75, .2, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .live-rooms-section .lr-card:hover {
+      transform: perspective(850px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+      border-color: color-mix(in srgb, var(--room-color) 85%, white);
+      box-shadow:
+        0 18px 38px #05031e78,
+        0 0 30px color-mix(in srgb, var(--room-color) 32%, transparent);
+    }
+
+    .live-rooms-section .lr-card:hover .portrait {
+      transform: scale(1.07);
+    }
+
+    .live-rooms-section .lr-card:hover .room-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .live-rooms-section .lr-card:hover .sound-bars i {
+      animation-duration: .32s;
+    }
+
+    .live-rooms-section .lr-card:hover .card-heart {
+      animation: lr-heart-pop .45s cubic-bezier(.22, 1.35, .36, 1) forwards;
+    }
+
+    .live-rooms-section .lr-card:hover .lr-mini-heart.h1 {
+      animation: lr-mini-float .95s ease-out infinite;
+    }
+
+    .live-rooms-section .lr-card:hover .lr-mini-heart.h2 {
+      animation: lr-mini-float 1.05s ease-out .35s infinite;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-filter-indicator {
+    transition: none;
+  }
+}
+
+@keyframes lr-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lr-card-in {
+  from { opacity: 0; transform: translateY(18px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lr-signal {
+  0% { opacity: 0; transform: scale(.2); }
+  20% { opacity: .32; }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+@keyframes lr-live-pulse {
+  0% { box-shadow: 0 0 0 0 #ff5b8fb3; }
+  70%, 100% { box-shadow: 0 0 0 6px #ff5b8f00; }
+}
+
+@keyframes lr-heart-pop {
+  50% { transform: scale(1.32); }
+}
+
+@keyframes lr-mini-float {
+  0% { opacity: 0; transform: translate(0, 0) scale(.7); }
+  25% { opacity: .9; }
+  100% { opacity: 0; transform: translate(-8px, -46px) scale(1.05); }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 48" width="204" height="48" role="img" aria-labelledby="title">
+  <title id="title">INDIGO</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#fff1bb"/>
+      <stop offset=".42" stop-color="#f5ce79"/>
+      <stop offset=".76" stop-color="#d49239"/>
+      <stop offset="1" stop-color="#ffe69d"/>
+    </linearGradient>
+    <linearGradient id="indigo" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#bba6ff"/>
+      <stop offset=".52" stop-color="#7353eb"/>
+      <stop offset="1" stop-color="#4935aa"/>
+    </linearGradient>
+  </defs>
+  <!-- Two folded crown wings frame a diamond-tipped I. -->
+  <g fill="url(#gold)">
+    <path d="M24 1 31 9 24 16 17 9Z"/>
+    <path d="M1 10 18 22V31L9 24 14 35 7 31Z"/>
+    <path d="M47 10 30 22V31L39 24 34 35 41 31Z"/>
+    <path d="M20 16 24 20 28 16V36L34 39 24 47 14 39 20 36Z"/>
+  </g>
+  <path fill="url(#indigo)" d="M9 26 18 33V36L14 38ZM39 26 30 33V36L34 38Z"/>
+  <path fill="#fff1be" d="M24 1V9H17ZM20 16 24 20V36H20Z"/>
+  <path fill="#c3812b" d="M24 9H31L24 16Z"/>
+  <!-- Geometric capitals with chamfered stems and an open G. -->
+  <g fill="#fffaf1" fill-rule="evenodd">
+    <path d="M60 15 65 12V35H60Z"/>
+    <path d="M73 35V13H78L89 27V13H94V35H89L78 21V35Z"/>
+    <path d="M102 13H111C126 13 126 35 111 35H102ZM107 17.5V30.5H111C119.4 30.5 119.4 17.5 111 17.5Z"/>
+    <path d="M130 15 135 12V35H130Z"/>
+    <path d="M163 16.3 159.6 19.7A6.9 6.9 0 1 0 159.5 29V26.4H154V22.3H164.2V31.2A11.9 11.9 0 1 1 163 16.3Z"/>
+    <path d="M195 24A12 11.5 0 1 1 171 24A12 11.5 0 1 1 195 24ZM190 24A7 7 0 1 0 176 24A7 7 0 1 0 190 24Z"/>
+  </g>
+</svg>

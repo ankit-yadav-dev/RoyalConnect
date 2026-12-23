@@ -1,0 +1,130 @@
+.stream-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#10052585, transparent 29%, transparent 46%, #08051eaa 74%, #08051ef5);
+}
+.stream-host {
+  position: absolute;
+  left: 7%;
+  top: 12%;
+  text-shadow: 0 1px 5px #140721;
+}
+.stream-host strong, .stream-host span {
+  display: flex;
+  align-items: center;
+  gap: .28em;
+}
+.stream-host strong { font-size: 1.3em; }
+.stream-host span { font-size: .92em; }
+.stream-chat {
+  display: grid;
+  justify-items: start;
+  gap: .32em;
+  margin-bottom: .9em;
+  font-size: 1.04em;
+}
+.stream-chat div {
+  line-height: 1.45;
+  padding: .18em .65em;
+  border-radius: .85em;
+  background: #0a0524a8;
+  white-space: nowrap;
+}
+.stream-chat b { margin-right: .22em; font-weight: 600; }
+.viewer-count { display: inline-block; }
+.gift-toast {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  padding: .72em 1em;
+  line-height: 1.35;
+  border: 1px solid #ffffff50;
+  background: linear-gradient(110deg, #502c88ef, #21143dd9);
+  backdrop-filter: blur(14px);
+  border-radius: 1.35em;
+  box-shadow: 0 12px 36px #10042670;
+}
+.stream-gift {
+  position: relative;
+  color: var(--gift-color);
+  filter: drop-shadow(0 0 .5em currentColor);
+}
+.stream-gift svg { fill: color-mix(in srgb, currentColor 35%, transparent); }
+.stream-gift::after, .stream-gift::before {
+  position: absolute;
+  content: '✦';
+  right: -.25em;
+  top: -.75em;
+}
+.stream-gift::before { right: auto; top: auto; left: -.25em; bottom: -.65em; }
+.reactions {
+  position: absolute;
+  top: 33%;
+  left: 78%;
+  filter: drop-shadow(0 3px 10px #ff418c80);
+}
+.reactions svg { fill: currentColor; }
+.reactions svg:nth-child(even) { margin-left: .75em; }
+.stream-toggle {
+  position: absolute;
+  right: 10%;
+  bottom: 1%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-lavender);
+  background: #181336cc;
+  border: 1px solid #d7ccff44;
+}
+.stream-toggle:hover { color: var(--color-gold); border-color: currentColor; }
+
+@media (width < 50rem) {
+  .stream-toggle { right: 1%; bottom: 1%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reactions { top: 68%; left: 75%; height: 1px; }
+  .reactions svg {
+    position: absolute;
+    animation: heart-flight 4.8s linear infinite;
+  }
+  .reactions svg:nth-child(2) { animation-delay: -1.2s; }
+  .reactions svg:nth-child(3) { animation-delay: -2.4s; }
+  .reactions svg:nth-child(4) { animation-delay: -3.6s; }
+  .stream-chat div { animation: chat-scroll .35s ease-out; }
+  .stream-chat div:last-child { animation: message-in .35s ease-out; }
+  .viewer-count { animation: count-in .35s ease-out; }
+  .gift-toast { animation: gift-arrival 7.8s ease both; }
+  .stream-gift { animation: unwrap .8s ease-out; }
+  .stream-gift::before, .stream-gift::after { animation: sparkle 1.25s ease-in-out 3; }
+  .stage[data-playing="false"] :is(.stream-chat, .stream-chat div, .viewer-count, .gift-toast, .stream-gift, .reactions svg),
+  .stage[data-playing="false"] .stream-gift::before,
+  .stage[data-playing="false"] .stream-gift::after { animation-play-state: paused; }
+
+  @keyframes chat-scroll { from { transform: translateY(2.13em); } }
+  @keyframes message-in { from { opacity: 0; transform: translateY(.65em); } }
+  @keyframes count-in { from { opacity: .45; transform: translateY(.22em); } }
+  @keyframes heart-flight {
+    0% { opacity: 0; transform: translate(-1em,0) scale(.4); }
+    18% { opacity: .95; transform: translate(1em,-4em) rotate(12deg); }
+    48% { opacity: .9; transform: translate(.1em,-9em) rotate(-12deg); }
+    77% { opacity: .7; transform: translate(1.6em,-14em) rotate(12deg); }
+    100% { opacity: 0; transform: translate(.7em,-18em) scale(.65); }
+  }
+  @keyframes gift-arrival {
+    0% { opacity: 0; transform: translateX(-1.5em) scale(.92); }
+    7%, 68% { opacity: 1; transform: none; }
+    78%, 100% { opacity: 0; transform: translateY(-.8em); }
+  }
+  @keyframes unwrap {
+    0% { transform: scale(.5) rotate(-18deg); }
+    65% { transform: scale(1.25) rotate(8deg); }
+  }
+  @keyframes sparkle { 50% { opacity: .2; transform: scale(.55); } }
+}
+
