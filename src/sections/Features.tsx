@@ -1,3 +1,5 @@
+'use client'
+
 import type { Feature, RoomMode } from '../types'
 import { useRef } from 'react'
 import { Sparkles, Phone, Mic, Video } from 'lucide-react'

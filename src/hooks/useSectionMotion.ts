@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState, type RefObject } from 'react'
 
 type SectionMotion = {
@@ -20,30 +22,31 @@ export default function useSectionMotion(
   element: RefObject<HTMLElement | null>,
   threshold = 0.12,
 ): SectionMotion {
-  const [inView, setInView] = useState(
-    () => typeof window === 'undefined' || !window.IntersectionObserver,
-  )
-  const [pageVisible, setPageVisible] = useState(
-    () => typeof document === 'undefined' || !document.hidden,
-  )
-  const [reduced, setReduced] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const [entered, setEntered] = useState(
-    () => typeof window === 'undefined' || !window.IntersectionObserver ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const [lowEnd] = useState(isLowEndDevice)
+  const [inView, setInView] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
+  const [reduced, setReduced] = useState(false)
+  const [entered, setEntered] = useState(true)
+  const [lowEnd, setLowEnd] = useState(false)
 
   useEffect(() => {
     const target = element.current
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncInitial = () => {
+      setReduced(motionPreference.matches)
+      setPageVisible(!document.hidden)
+      setLowEnd(isLowEndDevice())
+      if (motionPreference.matches || !window.IntersectionObserver) {
+        setEntered(true)
+        setInView(true)
+      }
+    }
     const updateMotion = () => {
       setReduced(motionPreference.matches)
       if (motionPreference.matches) setEntered(true)
     }
     const updatePageVisibility = () => setPageVisible(!document.hidden)
 
+    syncInitial()
     motionPreference.addEventListener('change', updateMotion)
     document.addEventListener('visibilitychange', updatePageVisibility)
 

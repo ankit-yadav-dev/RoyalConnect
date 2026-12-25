@@ -1,11 +1,13 @@
+'use client'
+
 import type { Language, Modal, SiteContext } from '../types'
-import { useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Site } from '../context'
 import { hi } from '../data/hi'
 import useReveals from '../useReveals'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
-import Preview from '../components/Preview'
+import Navbar from './Navbar'
+import Footer from './Footer'
+import Preview from './Preview'
 import Hero from '../sections/Hero'
 import Stats from '../sections/Stats'
 import Features from '../sections/Features'
@@ -19,29 +21,29 @@ import DownloadApp from '../sections/DownloadApp'
 
 const LANGUAGE_KEY = 'indigo-language'
 
-function readSavedLanguage(): Language {
-  try {
-    const saved = window.localStorage.getItem(LANGUAGE_KEY)
-    if (saved === 'es' || saved === 'hi' || saved === 'en') return saved
-  } catch {
-    // Ignore storage access errors in restricted browsing contexts.
-  }
-  return 'en'
-}
-
-export default function Home() {
+export default function HomeClient() {
   useReveals()
-  const [language, setLanguage] = useState<Language>(readSavedLanguage)
+  const [language, setLanguage] = useState<Language>('en')
   const [modal, setModal] = useState<Modal | null>(null)
   const [guest, setGuest] = useState(false)
   const [following, setFollowing] = useState<number[]>([])
-  const t: SiteContext['t'] = (en, es) => {
-    if (language === 'es') return es
-    if (language === 'hi') return hi[en] ?? en
-    return en
-  }
+  const hydratedRef = useRef(false)
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANGUAGE_KEY)
+      if (saved === 'es' || saved === 'hi') {
+        setLanguage(saved)
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts.
+    }
+    hydratedRef.current = true
+  }, [])
+
   useEffect(() => {
     document.documentElement.lang = language
+    if (!hydratedRef.current) return
     try {
       window.localStorage.setItem(LANGUAGE_KEY, language)
     } catch {
@@ -49,10 +51,16 @@ export default function Home() {
     }
   }, [language])
 
+  const t: SiteContext['t'] = (en, es) => {
+    if (language === 'es') return es
+    if (language === 'hi') return hi[en] ?? en
+    return en
+  }
+
   return (
     <Site.Provider value={{ language, setLanguage, t, show: setModal, guest, setGuest, following, setFollowing }}>
       <div id="home">
-        <a className="skip" href="#main">{t('Skip to content','Saltar al contenido')}</a>
+        <a className="skip" href="#main">{t('Skip to content', 'Saltar al contenido')}</a>
         <Navbar />
         <main id="main">
           <Hero />

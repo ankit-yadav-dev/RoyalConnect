@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 import { useSite } from '../context'
 import { sampleStats } from '../data/sampleStats'

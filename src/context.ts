@@ -1,3 +1,5 @@
+'use client'
+
 import type { SiteContext } from './types'
 import { createContext, useContext } from 'react'
 

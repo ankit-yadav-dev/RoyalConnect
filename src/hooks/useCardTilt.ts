@@ -1,3 +1,5 @@
+'use client'
+
 import { useCallback, type PointerEvent as ReactPointerEvent } from 'react'
 
 export default function useCardTilt<T extends HTMLElement>(

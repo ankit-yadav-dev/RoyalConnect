@@ -1,3 +1,5 @@
+'use client'
+
 import type { FormEvent } from 'react'
 import type { LiveRoom, ChatMessage, ChatEntry, Gift as VirtualGift } from '../types'
 import { useCallback, useEffect, useRef, useState } from 'react'

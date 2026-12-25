@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect } from 'react'
 
 // Content stays visible by default, including when motion or observation is unavailable.

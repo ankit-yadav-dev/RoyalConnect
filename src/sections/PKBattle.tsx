@@ -1,3 +1,5 @@
+'use client'
+
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Check, Crown, Heart, Pause, Play, RotateCcw, Swords, Timer, X } from 'lucide-react'
 import { battles, creators, gifts } from '../data/catalog'

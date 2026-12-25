@@ -1,3 +1,5 @@
+'use client'
+
 import type { NavigationItem } from '../types'
 import Brand from './Brand'
 import { navigation } from '../data/navigation'

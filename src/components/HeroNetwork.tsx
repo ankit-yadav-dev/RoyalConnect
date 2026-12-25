@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
 import { useSite } from '../context'
 import { startNetwork } from './network'

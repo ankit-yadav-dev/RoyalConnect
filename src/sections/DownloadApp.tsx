@@ -1,3 +1,5 @@
+'use client'
+
 import { Smartphone, TabletSmartphone } from 'lucide-react'
 import { useSite } from '../context'
 

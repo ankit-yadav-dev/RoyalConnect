@@ -1,3 +1,5 @@
+'use client'
+
 import type { SectionId } from '../types'
 import { useEffect, useRef, useState } from 'react'
 import { Download, Globe, Menu, X } from 'lucide-react'

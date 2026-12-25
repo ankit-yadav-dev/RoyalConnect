@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { BadgeCheck, Check, RotateCcw, Sparkles, Star } from 'lucide-react'
 import GiftArt from '../components/GiftArt'

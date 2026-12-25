@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowRight, AudioLines, Download } from 'lucide-react'
 import RoomPreview from '../components/RoomPreview'
 import HeroNetwork from '../components/HeroNetwork'

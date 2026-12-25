@@ -34,7 +34,7 @@ button, summary, select { cursor: pointer; }
 .chips button { padding: .6rem 1.15rem; font-size: .94rem; border: 1px solid #ffffff26; min-height: 44px; border-radius: 2rem; color: var(--color-lavender); }
 .chips button[aria-pressed=true] { background: #602ec2; color: white; border-color: #b796ff; }
 .room-grid { display: grid; gap: clamp(.85rem,1.6vw,1.5rem); grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 2.3rem; }
-.portrait { display: block; background: #211540 url('./assets/creators.jpg') no-repeat; background-size: 202% 202%; width: 100px; aspect-ratio: 1; border-radius: 50%; flex-shrink: 0; }
+.portrait { display: block; background: #211540 url('/images/creators.jpg') no-repeat; background-size: 202% 202%; width: 100px; aspect-ratio: 1; border-radius: 50%; flex-shrink: 0; }
 .room { position: relative; isolation: isolate; aspect-ratio: .8; border-radius: 1.4rem; overflow: hidden; text-align: left; border: 1px solid #ffffff33; }
 .room .portrait { position: absolute; z-index: -2; top: 0; left: -12.5%; width: 125%; border-radius: 0; }
 .room::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#05021950, transparent 35%, #08051a0a 45%, #08051af7); }

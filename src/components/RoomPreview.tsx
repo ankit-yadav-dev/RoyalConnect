@@ -1,9 +1,10 @@
+'use client'
+
 import { useRef } from 'react'
 import useStream from './useStream'
 import { AudioLines, BadgeCheck, Eye, Gift, Heart, Music2, Pause, Play } from 'lucide-react'
 import { useSite } from '../context'
 import { gifts } from '../data/catalog'
-import singer from '../assets/singer.jpg'
 import './room-preview.css'
 
 const chat: [name: string, en: string, es: string, color: string][] = [
@@ -43,7 +44,7 @@ export default function RoomPreview() {
         <div className="orbit" />
         <div className="orbit second" />
         <div className="phone">
-          <img src={singer} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <img src="/images/singer.jpg" alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
           <div className="stream-shade" />
           <div className="absolute inset-x-[6%] top-[5%] flex items-center justify-between font-semibold">
             <span className="flex items-center gap-1 rounded-full bg-[#ea205e] px-[0.8em] py-[0.3em]"><AudioLines size="1em" /> {t('LIVE','EN VIVO')}</span>

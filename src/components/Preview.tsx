@@ -1,3 +1,5 @@
+'use client'
+
 import type { PreviewProps } from '../types'
 import LiveSession from './LiveSession'
 import { useEffect, useRef } from 'react'

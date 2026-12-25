@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Heart, Mic, UserCheck, UserPlus, Users, Video, X } from 'lucide-react'
 import { creators, rooms } from '../data/catalog'
